@@ -14,8 +14,8 @@ python docfmt.py check 论文.docx
 # 2) 一键修正，另存为「论文-已修正.docx」
 python docfmt.py fix 论文.docx --preset 毕业论文
 
-# 3) 修正 + 顺带补页脚页码
-python docfmt.py fix 论文.docx --preset 毕业论文 --page-number
+# 3) 修正 + 补页码 + 统一表格 + 图片收进版心
+python docfmt.py fix 论文.docx --preset 毕业论文 --page-number --tables --images
 ```
 
 修完会自动复查一遍，直接告诉你「剩余 0 处需改」还是「还剩 3 处」。
@@ -71,8 +71,10 @@ python docfmt.py fix 论文.docx --preset 毕业论文 --page-number
 | ✅ 会做 | ❌ 不做 |
 |---|---|
 | 页边距、页眉页脚距离 | 不会自动生成目录（需要在 Word 里按 F9 更新域） |
+| 表格内文字的字号/字体（`--tables`） | 不改表格边框、列宽、合并方式 |
+| 图片超宽收进版心、所在段落居中（`--images`） | 不放大图片、不改文字环绕方式 |
 | 正文字体、字号、行距、首行缩进 | 不改内容、不代写 |
-| 一级/二级/三级标题的字体字号对齐 | 不处理表格、图片内部的文字格式 |
+| 一级/二级/三级标题的字体字号对齐 | 不改图片的环绕/浮于文字上方这类版式 |
 | 页脚页码（可选） | 不处理参考文献的引文格式（GB/T 7714 另说） |
 | 跨段落一致性问题 | 不修复内容错位、错别字 |
 

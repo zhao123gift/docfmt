@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """
 docfmt —— 论文/报告格式检查与一键修正
 
@@ -282,6 +282,110 @@ def add_page_number(doc, preset):
     return True
 
 
+def fix_page_number(doc, preset):
+    return add_page_number(doc, preset)
+
+
+def fix_tables(doc, preset):
+    """表格单元格内的文字按正文规范统一（字号 / 中文 / 西文字体）。"""
+    spec = preset["body"]
+    changed = 0
+    for table in doc.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                for par in cell.paragraphs:
+                    if not par.text.strip():
+                        continue
+                    # 空 run 也要设：Word 里空 run 一样带格式标记，不设会显示成原字号
+                    for r in par.runs:
+                        r.font.size = Pt(spec["size"])
+                        r.font.name = spec.get("ascii", "Times New Roman")
+                        r._element.get_or_add_rPr().get_or_add_rFonts().set(
+                            qn("w:eastAsia"), spec.get("eastAsia", "宋体")
+                        )
+                    changed += 1
+    return changed
+
+
+def check_tables(doc, preset):
+    """只汇总报告，不逐条刷屏——表格里几十个单元格逐条列出来没人看。"""
+    spec = preset["body"]
+    total = 0
+    bad_size = 0
+    bad_font = 0
+    for table in doc.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                for par in cell.paragraphs:
+                    if not par.text.strip():
+                        continue
+                    total += 1
+                    runs = [r for r in par.runs if r.text.strip()]
+                    if not runs:
+                        continue
+                    r0 = runs[0]
+                    sz = r0.font.size.pt if r0.font.size else None
+                    if sz is None or abs(sz - spec["size"]) > 0.01:
+                        bad_size += 1
+                    ea = east_asia_font(r0)
+                    if spec.get("eastAsia") and ea != spec["eastAsia"]:
+                        bad_font += 1
+    issues = []
+    if total and bad_size:
+        issues.append({"level": "warn", "where": f"表格（共 {total} 个文本段落）", "prop": "字号",
+                       "current": f"{bad_size} 处不符合", "want": f"全部 {spec['size']}pt"})
+    if total and bad_font:
+        issues.append({"level": "warn", "where": f"表格（共 {total} 个文本段落）", "prop": "中文字体",
+                       "current": f"{bad_font} 处不符合", "want": f"全部 {spec.get('eastAsia')}"})
+    return issues, total
+
+
+def fix_images(doc, preset):
+    """图片只做两件事：超出版心的缩到版心内、所在段落居中。不放大、不改环绕方式。"""
+    sec = doc.sections[0]
+    content_w = sec.page_width - sec.left_margin - sec.right_margin
+    changed = 0
+    for shape in doc.inline_shapes:
+        if not shape.width:
+            continue
+        if shape.width > content_w:
+            ratio = content_w / shape.width
+            new_w = int(content_w * 0.95)          # 留 5% 余量，避免贴着页边
+            shape.width = new_w
+            if shape.height:
+                shape.height = int(shape.height * ratio * 0.95)
+            changed += 1
+    # 含图的段落居中
+    for par in doc.paragraphs:
+        if par._p.findall(".//" + qn("w:drawing")) or par._p.findall(".//" + qn("w:pict")):
+            if par.alignment != WD_ALIGN_PARAGRAPH.CENTER:
+                par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                changed += 1
+    return changed
+
+
+def check_images(doc, preset):
+    sec = doc.sections[0]
+    content_w = sec.page_width - sec.left_margin - sec.right_margin
+    issues = []
+    over = 0
+    not_centered = 0
+    total = len(doc.inline_shapes)
+    for shape in doc.inline_shapes:
+        if shape.width and shape.width > content_w:
+            over += 1
+    for par in doc.paragraphs:
+        if par._p.findall(".//" + qn("w:drawing")) and par.alignment != WD_ALIGN_PARAGRAPH.CENTER:
+            not_centered += 1
+    if over:
+        issues.append({"level": "warn", "where": f"图片（共 {total} 张）", "prop": "宽度",
+                       "current": f"{over} 张超出版心", "want": f"不超过 {content_w.cm:.2f} cm"})
+    if not_centered:
+        issues.append({"level": "info", "where": f"图片（共 {total} 张）", "prop": "对齐",
+                       "current": f"{not_centered} 张未居中", "want": "所在段落居中"})
+    return issues, total
+
+
 def main():
     ap = argparse.ArgumentParser(prog="docfmt", description="论文格式检查与一键修正")
     sub = ap.add_subparsers(dest="cmd")
@@ -290,12 +394,16 @@ def main():
     c.add_argument("file")
     c.add_argument("--preset", default="毕业论文")
     c.add_argument("--json", action="store_true", help="输出 JSON")
+    c.add_argument("--tables", action="store_true", help="同时检查表格内文字")
+    c.add_argument("--images", action="store_true", help="同时检查图片宽度与居中")
 
     f = sub.add_parser("fix", help="按预设修正并另存")
     f.add_argument("file")
     f.add_argument("--preset", default="毕业论文")
     f.add_argument("-o", "--out", help="输出路径，默认 <原名>-已修正.docx")
     f.add_argument("--page-number", action="store_true", help="顺带补页脚页码")
+    f.add_argument("--tables", action="store_true", help="同时统一表格内文字格式")
+    f.add_argument("--images", action="store_true", help="同时把超宽图片缩进版心并居中")
 
     sub.add_parser("presets", help="列出内置预设")
 
@@ -324,6 +432,14 @@ def main():
 
     if args.cmd == "check":
         issues, counts = check(doc, preset)
+        if getattr(args, "tables", False):
+            ti, tcount = check_tables(doc, preset)
+            issues += ti
+            counts["table_paras"] = tcount
+        if getattr(args, "images", False):
+            ii, icount = check_images(doc, preset)
+            issues += ii
+            counts["images"] = icount
         if args.json:
             print(json.dumps({"preset": args.preset, "counts": counts, "issues": issues}, ensure_ascii=False, indent=2))
             return
@@ -345,9 +461,14 @@ def main():
     if args.cmd == "fix":
         out = Path(args.out) if args.out else src.with_name(src.stem + "-已修正.docx")
         n = apply_fix(doc, preset)
+        tn = fix_tables(doc, preset) if getattr(args, "tables", False) else 0
+        imn = fix_images(doc, preset) if getattr(args, "images", False) else 0
         pn = add_page_number(doc, preset) if args.page_number else False
         doc.save(str(out))
-        print(f"\n已修正 {n} 个段落" + ("，并补了页脚页码" if pn else ""))
+        extra = ""
+        if tn: extra += f"，{tn} 个表格段落"
+        if imn: extra += f"，{imn} 处图片"
+        print(f"\n已修正 {n} 个段落" + extra + ("，并补了页脚页码" if pn else ""))
         print(f"输出：{out}")
         # 修完立刻复查，证明结果
         doc2 = Document(str(out))
