@@ -53,7 +53,7 @@ ALIGN_VALUE = {
 # 标题识别：先看样式名，再看文本特征
 H1_PAT = re.compile(r"^(第[一二三四五六七八九十百]+[章节]|[一二三四五六七八九十]+、)\s*\S")
 H2_PAT = re.compile(r"^(\d+\.\d+(?!\.)\s*\S|[（(][一二三四五六七八九十]+[)）]\s*\S)")
-H3_PAT = re.compile(r"^(\d+\.\d+\.\d+\s*\S|\d+[)）]\s*\S)")
+H3_PAT = re.compile(r"^(\d+\.\d+\.\d+\s*\S|\d+[)）]\s*\S|\d+\.\s*[\u4e00-\u9fa5])")
 # 封面：字段行与封面标题，不能按正文规范要求
 COVER_FIELD_PAT = re.compile(r"^(学\s*院|姓\s*名|学\s*号|专\s*业|班\s*级|专业班级|学\s*期|任课教师|指导教师|课程名称|题\s*目)\s*[:：]")
 COVER_TITLE_PAT = re.compile(r"(封面|作业封面|论文题目)")

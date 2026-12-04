@@ -151,5 +151,56 @@
                                     "align":  "center",
                                     "size":  10.5
                                 }
-             }
+             },
+    "公文":  {
+               "page":  {
+                            "top":  3.7,
+                            "bottom":  3.5,
+                            "left":  2.8,
+                            "right":  2.6,
+                            "header":  1.5,
+                            "footer":  1.75
+                        },
+               "body":  {
+                            "size":  16,
+                            "eastAsia":  "仿宋_GB2312",
+                            "ascii":  "Times New Roman",
+                            "lineSpacing":  28.8,
+                            "lineSpacingMode":  "exact",
+                            "firstLineIndentChars":  2,
+                            "align":  "justify"
+                        },
+               "h1":  {
+                          "size":  16,
+                          "eastAsia":  "黑体",
+                          "ascii":  "Times New Roman",
+                          "bold":  false,
+                          "align":  "left",
+                          "spaceBefore":  0,
+                          "spaceAfter":  0
+                      },
+               "h2":  {
+                          "size":  16,
+                          "eastAsia":  "楷体_GB2312",
+                          "ascii":  "Times New Roman",
+                          "bold":  false,
+                          "align":  "left",
+                          "spaceBefore":  0,
+                          "spaceAfter":  0
+                      },
+               "h3":  {
+                          "size":  16,
+                          "eastAsia":  "仿宋_GB2312",
+                          "ascii":  "Times New Roman",
+                          "bold":  false,
+                          "align":  "left",
+                          "spaceBefore":  0,
+                          "spaceAfter":  0
+                      },
+               "pageNumber":  {
+                                  "position":  "footer",
+                                  "align":  "center",
+                                  "size":  14
+                              }
+           }
 }
