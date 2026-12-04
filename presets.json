@@ -1,0 +1,155 @@
+{
+    "毕业论文":  {
+                 "page":  {
+                              "top":  2.54,
+                              "bottom":  2.54,
+                              "left":  3.17,
+                              "right":  2.54,
+                              "header":  1.5,
+                              "footer":  1.75
+                          },
+                 "body":  {
+                              "size":  12,
+                              "eastAsia":  "宋体",
+                              "ascii":  "Times New Roman",
+                              "lineSpacing":  22,
+                              "firstLineIndentChars":  2,
+                              "align":  "justify",
+                              "lineSpacingMode":  "exact"
+                          },
+                 "h1":  {
+                            "size":  16,
+                            "eastAsia":  "黑体",
+                            "ascii":  "Times New Roman",
+                            "bold":  true,
+                            "align":  "center",
+                            "spaceBefore":  12,
+                            "spaceAfter":  12
+                        },
+                 "h2":  {
+                            "size":  14,
+                            "eastAsia":  "黑体",
+                            "ascii":  "Times New Roman",
+                            "bold":  true,
+                            "align":  "left",
+                            "spaceBefore":  6,
+                            "spaceAfter":  6
+                        },
+                 "h3":  {
+                            "size":  12,
+                            "eastAsia":  "黑体",
+                            "ascii":  "Times New Roman",
+                            "bold":  true,
+                            "align":  "left",
+                            "spaceBefore":  6,
+                            "spaceAfter":  6
+                        },
+                 "pageNumber":  {
+                                    "position":  "footer",
+                                    "align":  "center",
+                                    "size":  10.5
+                                }
+             },
+    "课程论文":  {
+                 "page":  {
+                              "top":  2.54,
+                              "bottom":  2.54,
+                              "left":  2.8,
+                              "right":  2.6,
+                              "header":  1.5,
+                              "footer":  1.75
+                          },
+                 "body":  {
+                              "size":  12,
+                              "eastAsia":  "宋体",
+                              "ascii":  "Times New Roman",
+                              "lineSpacing":  1.5,
+                              "firstLineIndentChars":  2,
+                              "align":  "justify",
+                              "lineSpacingMode":  "multiple"
+                          },
+                 "h1":  {
+                            "size":  15,
+                            "eastAsia":  "黑体",
+                            "ascii":  "Times New Roman",
+                            "bold":  true,
+                            "align":  "center",
+                            "spaceBefore":  10,
+                            "spaceAfter":  10
+                        },
+                 "h2":  {
+                            "size":  12,
+                            "eastAsia":  "黑体",
+                            "ascii":  "Times New Roman",
+                            "bold":  true,
+                            "align":  "left",
+                            "spaceBefore":  6,
+                            "spaceAfter":  6
+                        },
+                 "h3":  {
+                            "size":  12,
+                            "eastAsia":  "宋体",
+                            "ascii":  "Times New Roman",
+                            "bold":  true,
+                            "align":  "left",
+                            "spaceBefore":  6,
+                            "spaceAfter":  6
+                        },
+                 "pageNumber":  {
+                                    "position":  "footer",
+                                    "align":  "center",
+                                    "size":  10.5
+                                }
+             },
+    "实验报告":  {
+                 "page":  {
+                              "top":  2.54,
+                              "bottom":  2.54,
+                              "left":  3.0,
+                              "right":  2.54,
+                              "header":  1.5,
+                              "footer":  1.75
+                          },
+                 "body":  {
+                              "size":  12,
+                              "eastAsia":  "宋体",
+                              "ascii":  "Times New Roman",
+                              "lineSpacing":  1.25,
+                              "firstLineIndentChars":  2,
+                              "align":  "justify",
+                              "lineSpacingMode":  "multiple"
+                          },
+                 "h1":  {
+                            "size":  14,
+                            "eastAsia":  "黑体",
+                            "ascii":  "Times New Roman",
+                            "bold":  true,
+                            "align":  "center",
+                            "spaceBefore":  8,
+                            "spaceAfter":  8
+                        },
+                 "h2":  {
+                            "size":  12,
+                            "eastAsia":  "黑体",
+                            "ascii":  "Times New Roman",
+                            "bold":  true,
+                            "align":  "left",
+                            "spaceBefore":  6,
+                            "spaceAfter":  6
+                        },
+                 "h3":  {
+                            "size":  12,
+                            "eastAsia":  "宋体",
+                            "ascii":  "Times New Roman",
+                            "bold":  true,
+                            "align":  "left",
+                            "spaceBefore":  6,
+                            "spaceAfter":  6
+                        },
+                 "pageNumber":  {
+                                    "position":  "footer",
+                                    "align":  "center",
+                                    "size":  10.5
+                                }
+             }
+}
